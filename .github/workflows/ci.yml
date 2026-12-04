@@ -1,0 +1,33 @@
+name: DevPulse CI Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: "Set true to test Failure status in DevPulse"
+        required: false
+        default: "false"
+        type: boolean
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Optional simulated failure
+        if: ${{ inputs.should_fail == true }}
+        run: |
+          echo "Simulated CI failure for DevPulse check"
+          exit 1
