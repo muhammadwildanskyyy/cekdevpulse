@@ -29,7 +29,7 @@ export default function Home() {
             </code>
             )
           </li>
-          <li>Vercel GitHub Deployments &amp; Commit Statuses update v2</li>
+          <li>Vercel GitHub Deployments &amp; Commit Statuses update v5</li>
         </ul>
       </div>
     </main>
